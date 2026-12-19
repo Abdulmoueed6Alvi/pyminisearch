@@ -32,4 +32,7 @@ search = MiniSearch(**OPTIONS)
 search.add_all(pages)
 (HERE / "search-index.json").write_text(search.to_json(), encoding="utf-8")
 print(f"Wrote search-index.json: {search.document_count} pages, {search.term_count} terms")
-print("Options for MiniSearch.loadJSON:", json.dumps({"fields": OPTIONS["fields"], "storeFields": OPTIONS["store_fields"]}))
+print(
+    "Options for MiniSearch.loadJSON:",
+    json.dumps({"fields": OPTIONS["fields"], "storeFields": OPTIONS["store_fields"]}),
+)
