@@ -6,7 +6,12 @@ books = [
     {"id": 1, "title": "Moby Dick", "text": "Call me Ishmael. Some years ago...", "year": 1851},
     {"id": 2, "title": "Zen and the Art of Motorcycle Maintenance", "text": "I can see by my watch...", "year": 1974},
     {"id": 3, "title": "Neuromancer", "text": "The sky above the port was the color of television...", "year": 1984},
-    {"id": 4, "title": "Zen and the Art of Archery", "text": "At first sight it must seem intolerably degrading...", "year": 1948},
+    {
+        "id": 4,
+        "title": "Zen and the Art of Archery",
+        "text": "At first sight it must seem intolerably degrading...",
+        "year": 1948,
+    },
 ]
 
 search = MiniSearch(fields=["title", "text"], store_fields=["title", "year"])
