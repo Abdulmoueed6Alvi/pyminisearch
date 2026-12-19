@@ -1,0 +1,68 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pyminisearch"
+version = "0.1.0"
+description = "Tiny in-memory full-text search for Python: prefix, fuzzy, boosting, BM25+. Indexes load in MiniSearch (JavaScript)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Abdul Moueed Alvi" }]
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["search", "full-text-search", "fuzzy-search", "bm25", "minisearch", "autocomplete", "inverted-index"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Database :: Front-Ends",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Text Processing :: Indexing",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/Abdulmoueed6Alvi/pyminisearch"
+Source = "https://github.com/Abdulmoueed6Alvi/pyminisearch"
+Issues = "https://github.com/Abdulmoueed6Alvi/pyminisearch/issues"
+Changelog = "https://github.com/Abdulmoueed6Alvi/pyminisearch/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.5", "mypy>=1.10"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "examples", "tools", "README.md", "CHANGELOG.md", "LICENSE"]
+exclude = ["tests/js/node_modules", "tests/js/package-lock.json"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pyminisearch"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "src"]
+addopts = "--doctest-modules --import-mode=importlib"
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+ignore = ["UP006", "UP007", "UP035", "UP045", "SIM905"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/pyminisearch/_unicode_data.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["src/pyminisearch"]
