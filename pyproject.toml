@@ -55,6 +55,9 @@ line-length = 120
 target-version = "py39"
 src = ["src", "tests"]
 
+[tool.ruff.format]
+exclude = ["*.md"]
+
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM"]
 ignore = ["UP006", "UP007", "UP035", "UP045", "SIM905"]
