@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>pyminisearch: index in Python, search in the browser</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem; }
+    input { width: 100%; padding: .6rem; font-size: 1rem; }
+    li { margin: .4rem 0; }
+  </style>
+</head>
+<body>
+  <h1>Search the docs</h1>
+  <input id="q" placeholder="Try: fuzy, prefix, rank..." autofocus>
+  <ul id="results"></ul>
+  <script type="module">
+    import MiniSearch from 'https://cdn.jsdelivr.net/npm/minisearch@7.2.0/+esm'
+
+    const json = await (await fetch('search-index.json')).text()
+    // Same options as OPTIONS in build_index.py, in MiniSearch's camelCase.
+    const search = MiniSearch.loadJSON(json, { fields: ['title', 'body'], storeFields: ['title'] })
+
+    const input = document.getElementById('q')
+    const list = document.getElementById('results')
+    input.addEventListener('input', () => {
+      const results = search.search(input.value, { prefix: true, fuzzy: 0.2 })
+      list.replaceChildren(...results.map((r) => {
+        const li = document.createElement('li')
+        const a = document.createElement('a')
+        a.href = r.id
+        a.textContent = r.title
+        li.append(a)
+        return li
+      }))
+    })
+  </script>
+</body>
+</html>
